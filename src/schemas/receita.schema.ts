@@ -45,3 +45,9 @@ export const LIMITES_RECEITA = {
 
 // Tempo no formato TIME do banco (HH:MM:SS)
 export const REGEX_TEMPO = /^\d{2}:\d{2}:\d{2}$/;
+
+export const UNIDADES_MEDIDA = ["g", "kg", "ml", "L", "un"] as const;
+export const CUSTOS = ["Econômico", "Moderado", "Alto"] as const;
+export const DIFICULDADES = ["Fácil", "Média", "Difícil"] as const;
+export const CATEGORIAS = ["Café da manhã", "Almoço", "Jantar", "Sobremesa", "Lanche", "Sopa", "Salada", "Bebida"] as const;
+export const TAGS = ["ReceitaCaseira", "ReceitaRapida", "FacilDeFazer", "Doce", "Salgado", "Massa", "Carne", "Frango", "Peixe", "Vegetariana", "Vegana", "Saudavel", "Fit", "LowCarb", "Proteica", "Economica", "Familia", "Romantico", "Festa", "Churrasco", "Natal", "AnoNovo", "ComidaBrasileira", "ComidaItaliana", "ComidaMexicana", "ComidaJaponesa", "ParaCriancas", "MealPrep", "AirFryer", "Microondas", "SemForno", "SemLactose", "SemGluten"] as const;

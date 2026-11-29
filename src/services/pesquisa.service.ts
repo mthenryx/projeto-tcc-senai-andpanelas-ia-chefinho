@@ -12,7 +12,7 @@ import { buscarImagem } from "../tools/image.tool";
 import { buscarVideo } from "../tools/video.tool";
 import { AppError } from "../utils/errors";
 import { chamarIA } from "../utils/ia";
-import { comHashtag, limitarTexto } from "../utils/texto";
+import { limitarTexto } from "../utils/texto";
 import { LIMITES_RECEITA } from "../schemas/receita.schema";
 
 function normalizar(texto: string): string {
@@ -73,8 +73,7 @@ export async function pesquisarComIA(entrada: PesquisaEntrada): Promise<Resposta
     descricao: limitarTexto(original.descricao.trim(), LIMITES_RECEITA.descricao),
     custo: limitarTexto(original.custo.trim(), LIMITES_RECEITA.custo),
     dificuldade: limitarTexto(original.dificuldade.trim(), LIMITES_RECEITA.dificuldade),
-    // Tags sempre com "#" na frente, mesmo que o modelo não tenha seguido essa regra
-    tags: original.tags.map(comHashtag),
+    tags: original.tags,
     modo_preparo: original.modo_preparo.map((p) => ({
       ...p,
       metodo_preparo: limitarTexto(p.metodo_preparo.trim(), LIMITES_RECEITA.metodoPreparo),
