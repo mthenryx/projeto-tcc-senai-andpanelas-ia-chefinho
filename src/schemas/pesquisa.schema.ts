@@ -34,7 +34,7 @@ export const receitaIASchema = z.object({
   dificuldade: z.enum(DIFICULDADES).describe("Dificuldade da receita: Fácil, Média ou Difícil"),
   porcao: z.number().int().min(1).max(14).describe("Quantidade de porções, de 1 a 14"),
   ingredientes: z.array(ingredienteIASchema.extend({
-    id_unidade_medida: z.enum(UNIDADES_MEDIDA).describe("Unidade de medida: somente g, kg, ml, L ou un"),
+    id_unidade_medida: z.enum(UNIDADES_MEDIDA).describe(`Informe exatamente o nome da unidade cadastrada: ${UNIDADES_MEDIDA.join(", ")}. Não informe o ID numérico; o front-end resolve o ID real no catálogo.`),
   })).min(1),
   modo_preparo: z.array(passoPreparoIASchema).min(1),
   categorias: z.array(z.enum(CATEGORIAS)).min(1),

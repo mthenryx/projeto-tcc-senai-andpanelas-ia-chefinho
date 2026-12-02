@@ -13,7 +13,7 @@ export const ingredienteSchema = z.object({
 export const ingredienteIASchema = z.object({
   nome: z.string().min(1),
   quantidade: z.string().describe("Quantidade, ex.: 600"),
-  id_unidade_medida: z.string().describe("Unidade de medida, ex.: g, ml, un, xícara"),
+  id_unidade_medida: z.string().describe("Nome exato da unidade de medida cadastrada; o front-end converte esse nome para o ID real do banco, ex.: g, ml, xícara"),
 });
 
 export const passoPreparoSchema = z.object({
@@ -46,8 +46,8 @@ export const LIMITES_RECEITA = {
 // Tempo no formato TIME do banco (HH:MM:SS)
 export const REGEX_TEMPO = /^\d{2}:\d{2}:\d{2}$/;
 
-export const UNIDADES_MEDIDA = ["g", "kg", "ml", "L", "un"] as const;
+export const UNIDADES_MEDIDA = ["g", "kg", "ml", "L", "un", "xícara", "colher de sopa", "colher de chá", "fatia"] as const;
 export const CUSTOS = ["Econômico", "Moderado", "Alto"] as const;
 export const DIFICULDADES = ["Fácil", "Média", "Difícil"] as const;
-export const CATEGORIAS = ["Café da manhã", "Almoço", "Jantar", "Sobremesa", "Lanche", "Sopa", "Salada", "Bebida"] as const;
+export const CATEGORIAS = ["Café da manhã", "Almoço", "Jantar", "Sobremesa", "Lanche", "Sopa", "Salada", "Doces", "Bolos e tortas", "Salgados", "Molho", "Pães", "Fitness", "Vegetarianas", "Veganas", "Petiscos", "Bebida"] as const;
 export const TAGS = ["ReceitaCaseira", "ReceitaRapida", "FacilDeFazer", "Doce", "Salgado", "Massa", "Carne", "Frango", "Peixe", "Vegetariana", "Vegana", "Saudavel", "Fit", "LowCarb", "Proteica", "Economica", "Familia", "Romantico", "Festa", "Churrasco", "Natal", "AnoNovo", "ComidaBrasileira", "ComidaItaliana", "ComidaMexicana", "ComidaJaponesa", "ParaCriancas", "MealPrep", "AirFryer", "Microondas", "SemForno", "SemLactose", "SemGluten"] as const;

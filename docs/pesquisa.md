@@ -99,7 +99,11 @@ Detalhes das fontes de imagem e da ordem de tentativa estão em [README.md](READ
 
 ## Contrato da receita gerada (provisório)
 
-Os campos da receita seguem os exemplos já usados pelo backend (receita da moderação e itens de `encontrados_db`). **O contrato oficial de receita do Entre Panelas ainda será definido**; quando for, o ajuste fica concentrado em `src/schemas/pesquisa.schema.ts` e `src/schemas/receita.schema.ts`. Pontos em aberto: ids de custo/dificuldade/porção (hoje o Chefinho devolve textos, como em `encontrados_db`) e unidades de medida.
+Os campos da receita seguem os exemplos já usados pelo backend (receita da moderação e itens de `encontrados_db`). Para a sugestão de receitas, `id_unidade_medida` recebe o **nome exato** da unidade cadastrada, e não o ID numérico: ao salvar a sugestão, o front-end consulta o catálogo `/unidade_medida` e converte o nome para o ID atual do banco. Assim, os IDs não ficam fixos nesta API de IA.
+
+Unidades aceitas atualmente: `g`, `kg`, `ml`, `L`, `un`, `xícara`, `colher de sopa`, `colher de chá` e `fatia`.
+
+Categorias aceitas atualmente: `Café da manhã`, `Almoço`, `Jantar`, `Sobremesa`, `Lanche`, `Sopa`, `Salada`, `Doces`, `Bolos e tortas`, `Salgados`, `Molho`, `Pães`, `Fitness`, `Vegetarianas`, `Veganas`, `Petiscos` e `Bebida`. Os nomes devem ser enviados exatamente como aparecem no catálogo do Entre Panelas.
 
 Os passos de `modo_preparo` sempre voltam ordenados e numerados a partir de 1.
 

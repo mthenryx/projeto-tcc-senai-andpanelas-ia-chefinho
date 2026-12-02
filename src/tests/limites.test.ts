@@ -37,12 +37,12 @@ describe("receitaGeradaSchema (limites do banco)", () => {
     titulo: "Feijoada",
     descricao: "Prato tradicional.",
     tempo: "01:30:00",
-    custo: "Médio",
+    custo: "Moderado",
     dificuldade: "Média",
     porcao: 4,
     ingredientes: [{ nome: "feijão", quantidade: "500", id_unidade_medida: "g" }],
     modo_preparo: [{ metodo_preparo: "Cozinhar o feijão.", ordem_preparo: 1 }],
-    categorias: [],
+    categorias: ["Almoço"],
     tags: [],
     foto: "https://exemplo.com/foto.jpg",
     video: null,
@@ -50,6 +50,20 @@ describe("receitaGeradaSchema (limites do banco)", () => {
 
   it("aceita receita dentro dos limites", () => {
     assert.ok(receitaGeradaSchema.safeParse(base).success);
+  });
+
+  it("aceita as categorias e unidades adicionais do catálogo", () => {
+    const receitaAtualizada = {
+      ...base,
+      ingredientes: [
+        { nome: "Farinha", quantidade: "2", id_unidade_medida: "xícara" },
+        { nome: "Leite", quantidade: "1", id_unidade_medida: "colher de sopa" },
+        { nome: "Manteiga", quantidade: "3", id_unidade_medida: "fatia" },
+      ],
+      categorias: ["Bolos e tortas", "Doces", "Petiscos"],
+    };
+
+    assert.ok(receitaGeradaSchema.safeParse(receitaAtualizada).success);
   });
 
   it("recusa título com mais de 50 caracteres", () => {

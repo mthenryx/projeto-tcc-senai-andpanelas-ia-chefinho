@@ -17,11 +17,11 @@ Limites obrigatórios (o banco não aceita mais que isso):
 A receita deve ser real, viável e em português. Não repita uma receita da lista.
 
 Valores permitidos (use exatamente estes textos; qualquer outro valor é inválido):
-- unidade de medida dos ingredientes: ${UNIDADES_MEDIDA.join(", ")}. Nunca use colher, xícara ou pitada; converta para g ou ml;
+- unidade de medida dos ingredientes: ${UNIDADES_MEDIDA.join(", ")}. Use exatamente o nome de uma unidade desta lista. O campo se chama id_unidade_medida, mas você deve retornar o nome da unidade, não um número: o front-end consulta o catálogo e converte o nome para o ID real do banco. Não use unidades fora da lista nem expressões como "a gosto", "pitada" ou "fio"; quando necessário, prefira g ou ml;
 - custo: ${CUSTOS.join(", ")};
 - dificuldade: ${DIFICULDADES.join(", ")};
 - porção: número inteiro de 1 a 14;
-- categorias: ${CATEGORIAS.join(", ")};
+- categorias: ${CATEGORIAS.join(", ")}. Use exatamente os nomes desta lista, conforme o catálogo do Entre Panelas;
 - tags: ${TAGS.join(", ")}, sem o caractere #.
 
 O título deve ser o nome conhecido e comum do prato, como as pessoas buscam na internet (ex.: \"Feijoada\", \"Strogonoff de frango\", \"Pão de queijo\"). Evite nomes criativos, longos ou com marca.

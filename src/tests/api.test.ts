@@ -290,16 +290,16 @@ describe("POST /pesquisa", () => {
     titulo_ingles: "Pasta with chicken",
     descricao: "Macarrão cremoso com frango desfiado.",
     tempo: "00:30:00",
-    custo: "Baixo",
+    custo: "Moderado",
     dificuldade: "Fácil",
     porcao: 4,
-    ingredientes: [{ nome: "Macarrão", quantidade: "500", id_unidade_medida: "g" }],
+    ingredientes: [{ nome: "Macarrão", quantidade: "2", id_unidade_medida: "xícara" }],
     modo_preparo: [
       { metodo_preparo: "Misture tudo.", ordem_preparo: 5 },
       { metodo_preparo: "Cozinhe o macarrão.", ordem_preparo: 2 },
     ],
-    categorias: ["Almoço"],
-    tags: ["#Rápido"],
+    categorias: ["Almoço", "Fitness"],
+    tags: ["ReceitaRapida"],
   };
   const entrada = {
     pesquisa_usuario: "frango",
